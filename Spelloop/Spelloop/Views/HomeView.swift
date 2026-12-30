@@ -13,7 +13,12 @@ struct HomeView: View {
         NavigationStack {
             ScrollView {
                 VStack(spacing: 18) {
-                    TitleTiles().padding(.top, 4)
+                    Image("SpelloopLogo")
+                        .resizable().scaledToFit()
+                        .frame(maxWidth: 430)
+                        .shadow(color: Theme.navy.opacity(0.25), radius: 8, y: 6)
+                        .accessibilityLabel("Spelloop")
+                        .accessibilityAddTraits(.isHeader)
                     playCard
                     ViewThatFits(in: .horizontal) {
                         HStack(alignment: .top, spacing: 14) { sideCards.frame(minWidth: 300) }
@@ -182,31 +187,5 @@ struct HomeView: View {
         live.loopForScreenshots(screen == "game" || screen == "listen" || screen == "galaxy" ? 4 : live.words.count)
         game = live
         #endif
-    }
-}
-
-/// The app's name as chunky letter tiles with a loop round it.
-struct TitleTiles: View {
-    @Environment(\.accessibilityReduceMotion) private var still
-    @State private var drawn = false
-
-    var body: some View {
-        HStack(spacing: 4) {
-            ForEach(Array("SPELLOOP".enumerated()), id: \.offset) { i, letter in
-                TileView(letter: String(letter), size: 38, face: .raised, edge: Theme.loop(i))
-                    .rotationEffect(.degrees(i.isMultiple(of: 2) ? -3 : 3))
-            }
-        }
-        .padding(.horizontal, 12)
-        .padding(.vertical, 9)
-        .overlay {
-            Capsule().trim(from: 0, to: drawn ? 1 : 0)
-                .stroke(Color(hex: 0xE8347A), style: StrokeStyle(lineWidth: 5, lineCap: .round))
-                .shadow(color: .black.opacity(0.25), radius: 0, y: 3)
-        }
-        .onAppear { withAnimation(still ? nil : .easeInOut(duration: 1).delay(0.3)) { drawn = true } }
-        .accessibilityElement(children: .ignore)
-        .accessibilityLabel("Spelloop")
-        .accessibilityAddTraits(.isHeader)
     }
 }
