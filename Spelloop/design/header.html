@@ -1,0 +1,10 @@
+<!doctype html><meta charset=utf-8><style>
+*{box-sizing:border-box}body{margin:0;width:3840px;height:1646px;overflow:hidden;background:radial-gradient(ellipse at 50% 45%,#1d63c9,#0a2a6b 45%,#04102e 85%);font-family:"DejaVu Sans",sans-serif;position:relative}
+.t{position:absolute;border-radius:24%;background:linear-gradient(#fff,#e3edf9);font-weight:900;text-align:center;color:#0d2a5c}
+svg{position:absolute;inset:0}p{position:absolute;top:1010px;width:100%;margin:0;text-align:center;color:#cfe4ff;font-size:92px;font-weight:700}</style>
+<div id=b></div><svg viewBox="0 0 3840 1646"><g fill=none stroke-width=38><rect x=1916 y=556 width=1194 height=344 rx=172 stroke="#0006" transform="translate(12 24)"/><rect x=1916 y=556 width=1194 height=344 rx=172 stroke="#ff3d8b"/><rect x=1916 y=550 width=1194 height=344 rx=172 stroke="#ffb3d2" stroke-width=9 /></g></svg>
+<p>Loop the word. Learn the spelling.</p>
+<script>const E=["#e8347a","#0f9d58","#7b3fe4","#e86a10","#1478d4","#c4161c","#00898f","#b5179e"];
+const T=(c,x,y,s,r,e,o=1)=>`<div class=t style="left:${x}px;top:${y}px;width:${s}px;height:${s}px;font-size:${s*.58}px;line-height:${s*.98}px;transform:rotate(${r}deg);opacity:${o};box-shadow:0 ${s*.11}px 0 ${e},0 ${s*.2}px ${s*.16}px #0007">${c}</div>`;
+b.innerHTML=[["B",220,240],["E",560,1180],["R",120,1000],["A",900,180],["K",3380,260],["O",3130,1210],["Y",3560,960],["H",2750,150]].map((a,i)=>T(a[0],a[1],a[2],150,i*37%50-25,E[i],.35)).join("")
++[..."SPELLOOP"].map((c,i)=>T(c,794+i*284,600,250,i%2?3:-3,E[i])).join("")</script>

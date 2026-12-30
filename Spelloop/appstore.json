@@ -1,0 +1,38 @@
+{
+  "name": "Spelloop",
+  "bundle_id": "com.samforster.spelloop",
+  "sku": "spelloop-ios",
+  "project": "Spelloop.xcodeproj",
+  "scheme": "Spelloop",
+  "version": "1.0",
+  "locale": "en-GB",
+  "capabilities": [],
+  "release": "AFTER_APPROVAL",
+  "price": "1.49",
+  "content_rights": "DOES_NOT_USE_THIRD_PARTY_CONTENT",
+  "listing": {
+    "name": "Spelloop",
+    "subtitle": "Word search for UK spellings",
+    "description": "@appstore/description.txt",
+    "keywords": "smf,smftech,wordsearch,puzzle,kids,school,english,ks1,ks2,ks3,gcse,year,primary,phonics,learn,game",
+    "promotional_text": "Word searches built from UK school spelling lists, Years 1 to 11. See which words are a struggle and practise them. Pay once, no ads, no subscription.",
+    "privacy_url": "https://smftech.co.uk/spelloop/privacy/",
+    "support_url": "https://smftech.co.uk/spelloop/support/",
+    "marketing_url": "https://smftech.co.uk/spelloop/",
+    "primary_category": "EDUCATION",
+    "secondary_category": "GAMES",
+    "secondary_subcategories": ["GAMES_WORD", "GAMES_PUZZLE"]
+  },
+  "age_rating": { "datingAndRelationships": false, "sharedLocation": false },
+  "review": {
+    "notes": "@appstore/review-notes.txt",
+    "attachments": ["appstore/review-recording/*.mov", "appstore/review-recording/*.mp4"]
+  },
+  "screenshots": {
+    "APP_IPHONE_67": ["appstore/screenshots/*.png"],
+    "APP_IPAD_PRO_3GEN_129": ["appstore/screenshots-ipad/*.png"],
+    "APP_IPHONE_DUO": ["appstore/screenshots-duo/*.png"]
+  },
+  "header_asset": "appstore/header/header-3840x1646.png",
+  "exclude_territories": ["CHN"]
+}
