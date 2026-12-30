@@ -36,7 +36,8 @@ jobs:
             | grep -E 'error:|warning:.*swift|BUILD' | sort -u | tee build.log
       - name: Show compiler errors on the run page
         if: failure()
-        run: grep -E 'error:' build.log | head -9 | sed -E 's/^.*Spelloop\/Spelloop\/([^:]+):([0-9]+):[0-9]+: error: (.*)$/::error file=Spelloop\/Spelloop\/\1,line=\2::\3/' || true
+        run: |
+          grep -E 'error:' build.log | head -9 | sed -E 's/^.*Spelloop\/Spelloop\/([^:]+):([0-9]+):[0-9]+: error: (.*)$/::error file=Spelloop\/Spelloop\/\1,line=\2::\3/' || true
       - name: Take screenshots
         run: scripts/ci_screenshots.sh ${{ matrix.family }}
       - uses: actions/upload-artifact@v4
