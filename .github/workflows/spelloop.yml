@@ -1,0 +1,47 @@
+name: Spelloop
+
+on:
+  push:
+    paths: ["Spelloop/**", ".github/workflows/spelloop.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: macos-latest
+    timeout-minutes: 15
+    defaults: { run: { working-directory: Spelloop } }
+    steps:
+      - uses: actions/checkout@v4
+      - run: swift test --parallel
+
+  app:
+    runs-on: macos-latest
+    timeout-minutes: 40
+    defaults: { run: { working-directory: Spelloop } }
+    strategy:
+      fail-fast: false
+      matrix:
+        family: [iPhone, iPad]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build for the simulator
+        run: |
+          set -o pipefail
+          xcodebuild -version
+          xcodebuild -project Spelloop.xcodeproj -scheme Spelloop -configuration Debug \
+            -destination 'generic/platform=iOS Simulator' -derivedDataPath build CODE_SIGNING_ALLOWED=NO build \
+            | grep -E 'error:|warning:.*swift|BUILD' | sort -u | tee build.log
+      - name: Show compiler errors on the run page
+        if: failure()
+        run: grep -E 'error:' build.log | head -9 | sed -E 's/^.*Spelloop\/Spelloop\/([^:]+):([0-9]+):[0-9]+: error: (.*)$/::error file=Spelloop\/Spelloop\/\1,line=\2::\3/' || true
+      - name: Take screenshots
+        run: scripts/ci_screenshots.sh ${{ matrix.family }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: screenshots-${{ matrix.family }}
+          path: Spelloop/shots
+          if-no-files-found: ignore

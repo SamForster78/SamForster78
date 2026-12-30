@@ -1,0 +1,10 @@
+.DS_Store
+DerivedData/
+build/
+.build/
+*.xcuserstate
+xcuserdata/
+appstore/screenshots-sheet.png
+Spelloop/Speech/*.m4a
+shots/
+build.log
