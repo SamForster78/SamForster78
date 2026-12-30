@@ -8,41 +8,36 @@ on:
 permissions:
   contents: read
 
-jobs:
-  tests:
-    runs-on: macos-latest
-    timeout-minutes: 15
-    defaults: { run: { working-directory: Spelloop } }
-    steps:
-      - uses: actions/checkout@v4
-      - run: swift test --parallel
+concurrency:
+  group: spelloop-${{ github.ref }}
+  cancel-in-progress: true
 
+jobs:
   app:
+    # One job, because macOS runners are often in short supply.
     runs-on: macos-latest
-    timeout-minutes: 40
-    defaults: { run: { working-directory: Spelloop } }
-    strategy:
-      fail-fast: false
-      matrix:
-        family: [iPhone, iPad]
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: Spelloop
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
+      - name: Test the game logic
+        run: swift test --parallel
       - name: Build for the simulator
         run: |
           set -o pipefail
           xcodebuild -version
           xcodebuild -project Spelloop.xcodeproj -scheme Spelloop -configuration Debug \
             -destination 'generic/platform=iOS Simulator' -derivedDataPath build CODE_SIGNING_ALLOWED=NO build \
-            | grep -E 'error:|warning:.*swift|BUILD' | sort -u | tee build.log
-      - name: Show compiler errors on the run page
-        if: failure()
-        run: |
-          grep -E 'error:' build.log | head -9 | sed -E 's/^.*Spelloop\/Spelloop\/([^:]+):([0-9]+):[0-9]+: error: (.*)$/::error file=Spelloop\/Spelloop\/\1,line=\2::\3/' || true
-      - name: Take screenshots
-        run: scripts/ci_screenshots.sh ${{ matrix.family }}
-      - uses: actions/upload-artifact@v4
+            | grep -E 'error:|\.swift:.*warning:|BUILD' | sort -u
+      - name: iPhone screenshots
+        run: scripts/ci_screenshots.sh iPhone
+      - name: iPad screenshots
+        run: scripts/ci_screenshots.sh iPad
+      - uses: actions/upload-artifact@v5
         if: always()
         with:
-          name: screenshots-${{ matrix.family }}
+          name: screenshots
           path: Spelloop/shots
           if-no-files-found: ignore

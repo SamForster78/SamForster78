@@ -5,6 +5,7 @@ import PackageDescription
 
 let package = Package(
     name: "SpelloopCore",
+    platforms: [.iOS(.v17), .macOS(.v13)],
     products: [.library(name: "SpelloopCore", targets: ["SpelloopCore"])],
     targets: [
         .target(name: "SpelloopCore", path: "Spelloop/Core"),

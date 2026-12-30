@@ -11,10 +11,16 @@ xcrun simctl boot "$udid" || true
 xcrun simctl bootstatus "$udid" -b
 xcrun simctl status_bar "$udid" override --time 09:41 --batteryState charged --batteryLevel 100 --wifiBars 3 --cellularBars 4 || true
 xcrun simctl install "$udid" "$app"
-mkdir -p shots
+mkdir -p "shots/$family"
 for screen in home game listen galaxy memory results progress; do
   SIMCTL_CHILD_SMF_NO_SPLASH=1 SIMCTL_CHILD_SPELLOOP_SEED=1 SIMCTL_CHILD_SPELLOOP_SCREEN=$screen \
     xcrun simctl launch --terminate-running-process "$udid" com.samforster.spelloop
-  sleep 9
-  xcrun simctl io "$udid" screenshot "shots/$screen.png"
+  sleep 8
+  shot="shots/$family/$screen.png"
+  xcrun simctl io "$udid" screenshot "$shot"
+  # A small copy goes in the log, for tools that can read logs but not download files.
+  sips -Z 1100 -s format jpeg -s formatOptions 55 "$shot" --out small.jpg >/dev/null
+  echo "SHOT $family/$screen $(base64 -i small.jpg | tr -d '\n')"
 done
+rm -f small.jpg
+xcrun simctl shutdown "$udid"
