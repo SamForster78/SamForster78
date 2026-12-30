@@ -2,7 +2,7 @@ name: Spelloop
 
 on:
   push:
-    paths: ["Spelloop/**", ".github/workflows/spelloop.yml"]
+    paths: ["Spelloop/**", "!Spelloop/website/**", "!Spelloop/**/*.md", ".github/workflows/spelloop.yml"]
   workflow_dispatch:
 
 permissions:

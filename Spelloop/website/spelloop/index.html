@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Michroma&family=Sora:wght@600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/style.css?v=8">
-  <style>.section-head h2{margin-top:1.6em}.section-head h3{margin-top:1.4em}.section-head h1+p,.section-head .eyebrow+h1{margin-top:.3em}</style>
+  <style>.section-head h2{margin-top:1.6em}.section-head h3{margin-top:1.4em}.section-head h1+p,.section-head .eyebrow+h1{margin-top:.3em}.phones{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}.phones figure{margin:0;text-align:center}.phones img{width:100%;height:auto;border-radius:28px;border:1px solid var(--line);box-shadow:0 30px 60px -20px rgba(0,0,0,.7)}.phones figcaption{color:var(--muted);font-size:15px;margin-top:12px}@media(max-width:960px){.phones{grid-template-columns:repeat(2,1fr)}}@media(max-width:720px){.phones{grid-template-columns:1fr;max-width:340px;margin:0 auto}}</style>
 <script>(function(){try{if(navigator.webdriver)return;var d={p:location.pathname,q:location.search,r:document.referrer,t:document.title,w:screen.width};var b=JSON.stringify(d);if(navigator.sendBeacon){navigator.sendBeacon("/_sa/c",new Blob([b],{type:"text/plain"}))}else{fetch("/_sa/c",{method:"POST",body:b,keepalive:true})}}catch(e){}})();</script></head>
 <body>
   <header class="site-header">
@@ -66,7 +66,7 @@
           <h1><span class="metal">Spell</span><span class="electric">oop</span></h1>
           <p class="lede">Loop the word. Learn the spelling. Colourful 3D word searches made from the words children in England learn to spell, from Year 1 to Year 11. <strong>Pay once: no ads, no subscription, no in-app purchases.</strong></p>
           <div class="actions">
-            <a class="btn" href="#features">See what it does</a>
+            <a class="btn" href="#tour">See it in action</a>
           </div>
           <p class="note">Coming soon to the App Store.</p>
         </div>
@@ -90,6 +90,21 @@
     <section class="tight">
       <div class="wrap reveal">
         <img src="/spelloop/media/header.jpg" alt="Artwork of a 3D letter board with the words island, believe and learn looped in pink, green and yellow" width="1536" height="806" loading="lazy" style="display:block;width:100%;height:auto;border-radius:20px">
+      </div>
+    </section>
+
+    <section id="tour">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="eyebrow">The app</p>
+          <h2 class="metal">See it in action</h2>
+        </div>
+        <div class="phones reveal">
+          <figure><img src="/spelloop/media/1-home.jpg" alt="Spelloop home screen for a Year 3 player, with a Play level 9 button, tricky words, a school list and the Meadow levels with their stars" width="506" height="1100" loading="lazy"><figcaption>Six worlds of levels, plus tricky words and the school list.</figcaption></figure>
+          <figure><img src="/spelloop/media/2-game.jpg" alt="Level 8 on a blue board: break, appear, certain and actual are looped in colour and crossed off, and two words are shown with their vowels missing" width="506" height="1100" loading="lazy"><figcaption>Loop a word and it is crossed off in the same colour.</figcaption></figure>
+          <figure><img src="/spelloop/media/3-galaxy.jpg" alt="Level 27 on a purple board with ten words to find, four of them looped, including accident backwards and continue diagonally" width="506" height="1100" loading="lazy"><figcaption>Later levels are bigger, with diagonal and backwards words.</figcaption></figure>
+          <figure><img src="/spelloop/media/4-progress.jpg" alt="Progress screen showing 135 words looped, 22 mastered, notes on how it is going and a week by week chart" width="506" height="1100" loading="lazy"><figcaption>Progress in plain words, with sample scores shown here.</figcaption></figure>
+        </div>
       </div>
     </section>
 
