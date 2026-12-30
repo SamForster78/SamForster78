@@ -48,7 +48,7 @@ Create a wide website header, 1536 × 1024. A deep navy to electric blue scene w
 Keep the left 45% calm and dark, with nothing in it, because the headline goes there. Keep everything important inside the middle two thirds of the height, because the top and bottom will be cropped. No other text.
 ```
 
-Crop to 1536 × 640 for the page. Headline to place on top: **"Loop the word. Learn the spelling."**
+Done: the original is `design/website-header.png`, cropped for the page as `design/web/header.jpg` (1536 × 806). Headline to place on top: **"Loop the word. Learn the spelling."**
 
 ## 5. App Store product page header (final size 3840 × 1646)
 
@@ -76,6 +76,8 @@ Create a tall background, 1024 × 1536, for the [WORLD] world in the game. Same 
 | Galaxy | Galaxy: violet into midnight blue, planets, soft stars |
 
 ## 7. Social sharing picture (1200 × 630)
+
+Done: `design/web/social-1200x630.jpg`, made from the website header and the logo. The prompt is here if you want a different one.
 
 ```text
 Create a wide picture, 1536 × 1024, that will be cropped to 1200 × 630. The app icon's tile block on the left and the Spelloop logo on the right, on the navy to electric blue glow. Keep a clear margin all round. No other text.
