@@ -1,8 +1,9 @@
 import SwiftUI
 
-/// The first grown-up to open this chooses the code. After that it is asked for each time.
+/// The same code as the other SMF school apps. It is on the support page.
 struct ParentGateView: View {
-    @Environment(PlayerStore.self) private var store
+    static let code = "2222"
+
     @Environment(\.dismiss) private var dismiss
     @State private var entry = ""
     @State private var unlocked = false
@@ -17,8 +18,7 @@ struct ParentGateView: View {
                 VStack(spacing: 18) {
                     Image(systemName: "lock.shield.fill").font(.system(size: 48)).foregroundStyle(Theme.accent)
                     Text("Grown-ups only").font(.title2.bold())
-                    Text(store.parentCode == nil ? "Choose a 4-digit code. You will need it next time." : "Enter the parent code.")
-                        .multilineTextAlignment(.center).foregroundStyle(.secondary)
+                    Text("Enter the parent code.").foregroundStyle(.secondary)
                     TextField("Code", text: $entry)
                         .keyboardType(.numberPad)
                         .focused($typing)
@@ -30,11 +30,8 @@ struct ParentGateView: View {
                         .onChange(of: entry) {
                             entry = String(entry.filter { ("0"..."9").contains($0) }.prefix(4))
                             if !entry.isEmpty { wrong = false }
-                            if store.parentCode != nil && entry.count == 4 { check() }
+                            if entry.count == 4 { check() }
                         }
-                    if store.parentCode == nil {
-                        Button("Save code") { check() }.buttonStyle(.borderedProminent).disabled(entry.count != 4)
-                    }
                     if wrong { Text("That code isn't right.").foregroundStyle(Theme.red) }
                     Spacer()
                 }
@@ -49,8 +46,7 @@ struct ParentGateView: View {
     }
 
     private func check() {
-        if store.parentCode == nil { store.parentCode = entry }
-        if entry == store.parentCode {
+        if entry == Self.code {
             unlocked = true
         } else {
             wrong = true

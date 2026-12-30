@@ -5,11 +5,13 @@ A word search game for iPhone and iPad (SwiftUI, iOS 17+) that uses UK school sp
 - **30 levels in 6 worlds**, each with a timer and three stars. The third level of each world hides the vowels. The fifth reads the words aloud instead of showing them.
 - **Progress:** week-by-week trend, struggling words with the mistakes made, words mastered, spelling patterns, and plain-English findings. Struggling words come up more often.
 - **Practice rounds** with no timer, from the struggling words or from a list a parent types in.
-- **Parent area:** school year, school list, timer, sounds, letter case, a text report to share. The first person to open it chooses the code.
+- **Parent area:** school year, school list, timer, sounds, letter case, a text report to share. Parent code **2222**, as in Spelling Check.
 
 Everything is saved on the device in `Application Support/Spelloop/progress.json`. The word lists are the ones Spelling Check uses, read from <https://smftech.co.uk/spelling/words.json> and bundled as `Spelloop/Words.json`. Words under 3 or over 14 letters are left out.
 
 Why it works this way: [docs/RESEARCH.md](docs/RESEARCH.md). Artwork prompts: [design/CHATGPT-ART-PROMPTS.md](design/CHATGPT-ART-PROMPTS.md).
+
+Website pages: [website/](website/README.md).
 
 ## Build
 

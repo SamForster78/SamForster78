@@ -16,7 +16,6 @@ final class PlayerStore {
         var soundsOn = true
         var letterCase = LetterCase.automatic
         var schoolWords: [String] = []
-        var parentCode: String?
         var rounds: [GameRecord] = []
     }
 
@@ -26,7 +25,6 @@ final class PlayerStore {
     var soundsOn = true { didSet { save() } }
     var letterCase = LetterCase.automatic { didSet { save() } }
     var schoolWords: [String] = [] { didSet { save() } }
-    var parentCode: String? { didSet { save() } }
     private(set) var rounds: [GameRecord] = []
     private(set) var insights = Insights(rounds: [])
     /// False if the last save failed, for example because the device is full.
@@ -101,7 +99,6 @@ final class PlayerStore {
         soundsOn = saved.soundsOn
         letterCase = saved.letterCase
         schoolWords = saved.schoolWords
-        parentCode = saved.parentCode
         rounds = saved.rounds
         insights = Insights(rounds: rounds)
         loading = false
@@ -110,7 +107,7 @@ final class PlayerStore {
     private func save() {
         guard !loading else { return }
         let saved = Saved(childName: childName, year: year, timerOn: timerOn, soundsOn: soundsOn, letterCase: letterCase,
-                          schoolWords: schoolWords, parentCode: parentCode, rounds: rounds)
+                          schoolWords: schoolWords, rounds: rounds)
         do {
             try FileManager.default.createDirectory(at: file.deletingLastPathComponent(), withIntermediateDirectories: true)
             try Self.encoder.encode(saved).write(to: file, options: .atomic)

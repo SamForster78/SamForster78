@@ -8,7 +8,7 @@ A word search game that helps children in England in Years 1 to 11 learn their s
 - Play: tap "Play level 1". Drag across a word in the grid, or tap its first and last letters, to loop it. The light bulb gives a hint. Tapping a word on the list says it aloud.
 - When every word is found, or the time runs out, "Memory check" asks for three words to be typed from memory. It can be skipped.
 - Progress: fills in after the first level.
-- Parent (padlock, top right): the first time, you choose any 4-digit code. There is no preset code. Here you can set the school year (default Year 3), type a list of spellings, turn off the timer, share a text report and clear the scores.
+- Parent (padlock, top right): enter 2222. Here you can set the school year (default Year 3), type a list of spellings, turn off the timer, share a text report and clear the scores.
 
 4. EXTERNAL SERVICES
 The word lists are fetched from https://smftech.co.uk/spelling/words.json (a static file on our site) and cached. The copy in the app is used if that request fails. No personal data is sent with it. No analytics, advertising, tracking or payments. Words are read aloud from clips in the app or by Apple's on-device British voice. The app has no generative AI features.
