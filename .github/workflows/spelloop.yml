@@ -1,0 +1,43 @@
+name: Spelloop
+
+on:
+  push:
+    paths: ["Spelloop/**", "!Spelloop/website/**", "!Spelloop/**/*.md", ".github/workflows/spelloop.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: spelloop-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  app:
+    # One job, because macOS runners are often in short supply.
+    runs-on: macos-latest
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: Spelloop
+    steps:
+      - uses: actions/checkout@v5
+      - name: Test the game logic
+        run: swift test --parallel
+      - name: Build for the simulator
+        run: |
+          set -o pipefail
+          xcodebuild -version
+          xcodebuild -project Spelloop.xcodeproj -scheme Spelloop -configuration Debug \
+            -destination 'generic/platform=iOS Simulator' -derivedDataPath build CODE_SIGNING_ALLOWED=NO build \
+            | grep -E 'error:|\.swift:.*warning:|BUILD' | sort -u
+      - name: iPhone screenshots
+        run: scripts/ci_screenshots.sh iPhone
+      - name: iPad screenshots
+        run: scripts/ci_screenshots.sh iPad
+      - uses: actions/upload-artifact@v5
+        if: always()
+        with:
+          name: screenshots
+          path: Spelloop/shots
+          if-no-files-found: ignore

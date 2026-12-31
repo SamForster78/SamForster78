@@ -1,0 +1,20 @@
+1. SCREEN RECORDING
+The attached screen recording was made on a physical iPhone. It starts from launch, then shows the home screen, a full level, the memory check, the results, the Progress screen and the Parent area. There is no account and no paid content.
+
+2. PURPOSE AND AUDIENCE
+A word search game that helps children in England in Years 1 to 11 learn their school spellings, with a progress screen for their parents. It is an independent app, not affiliated with the Department for Education.
+
+3. HOW TO USE THE MAIN FEATURES (no login needed)
+- Play: tap "Play level 1". Drag across a word in the grid, or tap its first and last letters, to loop it. The light bulb gives a hint. Tapping a word on the list says it aloud.
+- When every word is found, or the time runs out, "Memory check" asks for three words to be typed from memory. It can be skipped.
+- Progress: fills in after the first level.
+- Parent (padlock, top right): enter 2222. Here you can set the school year (default Year 3), type a list of spellings, turn off the timer, share a text report and clear the scores.
+
+4. EXTERNAL SERVICES
+The word lists are fetched from https://smftech.co.uk/spelling/words.json (a static file on our site) and cached. The copy in the app is used if that request fails. No personal data is sent with it. No analytics, advertising, tracking or payments. Words are read aloud from clips in the app or by Apple's on-device British voice. The app has no generative AI features.
+
+5. REGIONAL DIFFERENCES
+None. The lists are written for schools in England, with British spellings.
+
+6. REGULATED INDUSTRY / THIRD-PARTY MATERIAL
+Not applicable. Years 1 to 6 use the statutory word lists published in the National Curriculum in England (English Appendix 1), available under the Open Government Licence. Years 7 to 11 are ordinary English vocabulary. No official logos are used.
